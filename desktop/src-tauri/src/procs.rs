@@ -13,7 +13,7 @@ use kubewatcher_core::helpers;
 use kubewatcher_core::runner;
 use portable_pty::{CommandBuilder, MasterPty, PtySize, native_pty_system};
 use serde::Serialize;
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 
 static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 
@@ -232,12 +232,25 @@ impl Procs {
             let mut captured: Vec<u8> = Vec::new();
             let mut shown = 0usize;
             let mut buf = [0u8; 8192];
+            // ConPTY (Windows) starts by asking for the cursor position and prints nothing
+            // until it is answered. Answered here and kept from the view: the view may not know
+            // this terminal yet, and a second answer from it would reach ssh as typed input.
+            let mut cursor_asked = !cfg!(windows);
             loop {
                 let n = match reader.read(&mut buf) {
                     Ok(0) | Err(_) => break,
                     Ok(n) => n,
                 };
-                captured.extend_from_slice(&buf[..n]);
+                let mut chunk = &buf[..n];
+                let without_query;
+                if !cursor_asked && let Some(at) = chunk.windows(4).position(|w| w == b"\x1b[6n") {
+                    cursor_asked = true;
+                    let answered = app.state::<Procs>().write(id, "\x1b[1;1R");
+                    crate::diag::write(&format!("info  [terminal {id}] answered ConPTY's cursor position query: {answered:?}"));
+                    without_query = [&chunk[..at], &chunk[at + 4..]].concat();
+                    chunk = &without_query;
+                }
+                captured.extend_from_slice(chunk);
                 let text = String::from_utf8_lossy(&captured);
                 let visible = hide_from.as_deref().and_then(|h| text.find(h)).unwrap_or(text.len());
                 if visible > shown {

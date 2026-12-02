@@ -299,6 +299,31 @@ export function OutputView({
   )
 }
 
+/**
+ * Terminal output and exits that arrive before the view knows the terminal (its id comes back
+ * from the command only after the process started, and the dock may still be closed). They
+ * are kept here and shown once the terminal is the current one; nothing is dropped.
+ */
+const MAX_EARLY = 256 * 1024
+const ptyEarly = new Map<number, string>()
+const earlyExit = new Map<
+  number,
+  { id: number; ok: boolean; message: string }
+>()
+let view: {
+  write: (data: string) => void
+  exit: (e: { id: number; ok: boolean; message: string }) => void
+} | null = null
+
+void events.ptyData((e) => {
+  if (view && e.id === get().terminal?.id) return view.write(e.data)
+  ptyEarly.set(e.id, ((ptyEarly.get(e.id) ?? "") + e.data).slice(-MAX_EARLY))
+})
+void events.ptyExit((e) => {
+  if (view && e.id === get().terminal?.id) return view.exit(e)
+  earlyExit.set(e.id, e)
+})
+
 function TerminalView() {
   const terminal = useStore((s) => s.terminal)
   const host = useRef<HTMLDivElement>(null)
@@ -345,28 +370,33 @@ function TerminalView() {
   }, [])
 
   useEffect(() => {
-    xterm.current?.reset()
-    if (terminal) xterm.current?.writeln(`\x1b[2m$ ${terminal.title}\x1b[0m`)
-    xterm.current?.focus()
-  }, [terminal?.id]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    const data = events.ptyData((e) => {
-      if (e.id === get().terminal?.id) xterm.current?.write(e.data)
-    })
-    const exit = events.ptyExit((e) => {
+    const exit = (e: { id: number; ok: boolean; message: string }) => {
       const t = get().terminal
       if (e.id !== t?.id) return
       xterm.current?.writeln(
         `\r\n\x1b[2m[${e.ok ? "ended" : e.message}]\x1b[0m`
       )
       set({ terminal: { ...t, ended: true } })
-    })
+    }
+    view = { write: (data) => xterm.current?.write(data), exit }
     return () => {
-      void data.then((f) => f())
-      void exit.then((f) => f())
+      view = null
     }
   }, [])
+
+  useEffect(() => {
+    xterm.current?.reset()
+    if (terminal) {
+      xterm.current?.writeln(`\x1b[2m$ ${terminal.title}\x1b[0m`)
+      const kept = ptyEarly.get(terminal.id)
+      ptyEarly.delete(terminal.id)
+      if (kept) xterm.current?.write(kept)
+      const ended = earlyExit.get(terminal.id)
+      earlyExit.delete(terminal.id)
+      if (ended) view?.exit(ended)
+    }
+    xterm.current?.focus()
+  }, [terminal?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
