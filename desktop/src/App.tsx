@@ -13,6 +13,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { api, type Plan } from "@/lib/invocations"
 import { focusFilter, handlePageKey, isTyping } from "@/lib/keys"
 import {
+  adoptContexts,
   editInConsole,
   get,
   refreshStatus,
@@ -73,11 +74,7 @@ async function boot() {
   set({ locked: missing, page: missing ? "setup" : get().page })
   if (missing) return
   const contexts = await api.listContexts().catch(() => null)
-  if (contexts)
-    set({
-      currentContext: contexts.current,
-      namespace: contexts.namespace ?? "default",
-    })
+  if (contexts) adoptContexts(contexts)
   const namespaces = await api.listNamespaces().catch(() => [])
   set({ namespaces })
   void api.loadCompletions(get().namespace).catch(() => {})

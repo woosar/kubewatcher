@@ -19,11 +19,15 @@ export function useList<T extends { table: Table }>(
   const [loading, setLoading] = useState(false)
   const changed = useStore((s) => s.changed)
   const live = useStore((s) => s.live)
+  const env = useStore((s) => s.env)
   const request = useRef(0)
+  // Not before `start` connected (on Windows: to WSL), and again after a distro switch.
+  const ready = env !== null && env.problem === null
 
-  const key = JSON.stringify(deps)
+  const key = JSON.stringify([...deps, ready, env?.distro])
   const reload = useCallback(
     async (auto = false) => {
+      if (!ready) return
       const id = ++request.current
       if (!auto) setLoading(true)
       try {

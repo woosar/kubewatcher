@@ -2,6 +2,7 @@ import {
   ArrowLeftRight,
   BookOpen,
   Boxes,
+  Check,
   ChevronsUpDown,
   GitBranch,
   History,
@@ -16,6 +17,14 @@ import type { ComponentType } from "react"
 
 import { ThemePicker } from "@/components/theme-picker"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
 import {
   Popover,
@@ -34,6 +43,7 @@ import {
   refreshStatus,
   set,
   setNamespace,
+  switchContext,
   useStore,
   type Page,
 } from "@/lib/store"
@@ -108,6 +118,7 @@ function NavLink({ item }: { item: NavItem }) {
 
 export function Sidebar() {
   const context = useStore((s) => s.currentContext)
+  const contexts = useStore((s) => s.contexts)
   const env = useStore((s) => s.env)
   const where =
     env?.mode === "wsl"
@@ -121,36 +132,69 @@ export function Sidebar() {
       className="flex w-[15.5rem] shrink-0 flex-col gap-1.5 border-r border-nav-border bg-nav-bg px-3 py-4"
     >
       <div className="flex items-center gap-2.5 px-2 pb-3">
-        <span
+        <img
+          src="/favicon.svg"
+          alt=""
           aria-hidden="true"
-          className="size-7 rounded-lg bg-linear-to-br from-logo-from to-logo-to drop-shadow-logo"
+          className="size-7 rounded-lg drop-shadow-logo"
         />
         <span className="font-heading text-[0.95rem] font-bold">
           kubewatcher
         </span>
       </div>
-      <button
-        type="button"
-        onClick={() => set({ page: "clusters" })}
-        className="flex w-full items-center gap-2.5 rounded-xl border border-card-border bg-card px-3 py-2.5 text-left hover:border-card-hover-border"
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "size-2 rounded-full",
-            context ? "bg-positive" : "bg-muted-foreground"
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className="flex w-full items-center gap-2.5 rounded-xl border border-card-border bg-card px-3 py-2.5 text-left hover:border-card-hover-border"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "size-2 rounded-full",
+                context ? "bg-positive" : "bg-muted-foreground"
+              )}
+            />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate font-semibold">
+                {context || "no context"}
+              </span>
+              <span className="truncate text-xs text-muted-foreground">
+                {where}
+              </span>
+            </span>
+            <ChevronsUpDown className="size-4 text-muted-foreground" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width) min-w-[15rem]">
+          <DropdownMenuLabel>Switch cluster</DropdownMenuLabel>
+          {contexts.length === 0 && (
+            <DropdownMenuItem disabled>No contexts found</DropdownMenuItem>
           )}
-        />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-semibold">
-            {context || "no context"}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
-            {where}
-          </span>
-        </span>
-        <ChevronsUpDown className="size-4 text-muted-foreground" />
-      </button>
+          {contexts.map((name) => (
+            <DropdownMenuItem
+              key={name}
+              onSelect={() => {
+                if (name !== context) void switchContext(name)
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-2 shrink-0 rounded-full",
+                  name === context ? "bg-positive" : "bg-transparent"
+                )}
+              />
+              <span className="truncate">{name}</span>
+              {name === context && <Check className="ml-auto size-4" />}
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => set({ page: "clusters" })}>
+            Manage clusters…
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <div className="mt-3 flex flex-col gap-0.5">
         <span className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
           Cluster

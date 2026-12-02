@@ -24,7 +24,13 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { api, cell, events } from "@/lib/invocations"
 import { stepSelection, usePageKeys } from "@/lib/keys"
-import { refreshStatus, runPlan, set, terminalSize } from "@/lib/store"
+import {
+  adoptContexts,
+  runPlan,
+  set,
+  switchContext,
+  terminalSize,
+} from "@/lib/store"
 import { useList } from "@/lib/use-list"
 import { cn } from "@/lib/utils"
 
@@ -236,23 +242,16 @@ export function ClustersPage() {
   const table = data?.table ?? { headers: [], rows: [] }
 
   useEffect(() => {
-    if (!data) return
-    set((s) => ({
-      currentContext: data.current,
-      ...(s.currentContext !== data.current
-        ? { namespace: data.namespace ?? "default" }
-        : {}),
-    }))
+    if (data) adoptContexts(data)
   }, [data])
 
   const act = async (name: string, action: string) => {
+    if (action === "use") {
+      if (await switchContext(name)) void reload()
+      return
+    }
     try {
-      const ok = await runPlan(await api.planContext(name, action))
-      if (ok && action === "use") {
-        set({ currentContext: name })
-        void reload()
-        void refreshStatus()
-      }
+      await runPlan(await api.planContext(name, action))
     } catch (e) {
       toast.error(String(e))
     }

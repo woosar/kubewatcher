@@ -7,8 +7,10 @@ import {
   type Environment,
   type ExperimentInfo,
   type Forward,
+  type Contexts,
   type Plan,
   type TimeWindow,
+  cell,
 } from "@/lib/invocations"
 import { EVENTS, VIEW, type Target } from "@/lib/view"
 
@@ -74,6 +76,8 @@ export interface State {
   previousNamespace: string | null
   namespaces: string[]
   currentContext: string
+  /** Every context's name, for the quick switch in the sidebar. */
+  contexts: string[]
   health: { suspended: string[]; failing: string[] }
   experiment: ExperimentInfo | null
   forwards: Forward[]
@@ -103,6 +107,7 @@ let state: State = {
   previousNamespace: null,
   namespaces: [],
   currentContext: "",
+  contexts: [],
   health: { suspended: [], failing: [] },
   experiment: null,
   forwards: [],
@@ -171,6 +176,36 @@ export async function refreshStatus() {
   for (const [forward, message] of forwards.ended)
     toast.error(`Port-forward ${forward.label} ended: ${message}`)
   set({ health, experiment, forwards: forwards.running })
+}
+
+/** Takes over a fresh context list: names, the current one and (when it changed) its namespace. */
+export function adoptContexts(data: Contexts) {
+  set((s) => ({
+    contexts: data.table.rows.map((r) => cell(data.table, r, "NAME")),
+    currentContext: data.current,
+    ...(s.currentContext !== data.current
+      ? { namespace: data.namespace ?? "default" }
+      : {}),
+  }))
+}
+
+/** Switches to another context (`kubectl config use-context`) and reloads what depends on it. */
+export async function switchContext(name: string): Promise<boolean> {
+  try {
+    const ok = await runPlan(await api.planContext(name, "use"))
+    if (!ok) return false
+    const data = await api.listContexts().catch(() => null)
+    if (data) adoptContexts(data)
+    else set({ currentContext: name })
+    set({ namespaces: await api.listNamespaces().catch(() => []) })
+    set({ changed: Date.now() })
+    void api.loadCompletions(get().namespace).catch(() => {})
+    void refreshStatus()
+    return true
+  } catch (e) {
+    toast.error(String(e))
+    return false
+  }
 }
 
 export function setNamespace(namespace: string | null) {

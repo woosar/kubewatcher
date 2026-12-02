@@ -19,11 +19,7 @@ import { cn } from "@/lib/utils"
  * (wsl.exe, its arguments and the PATH/KUBECONFIG passed in), how it ended with
  * its output, and which kubeconfig files were found where.
  */
-export function DiagnosticLogButton({
-  size = "sm",
-}: {
-  size?: "xs" | "sm"
-}) {
+export function DiagnosticLogButton({ size = "sm" }: { size?: "xs" | "sm" }) {
   const [open, setOpen] = useState(false)
   return (
     <>
