@@ -689,8 +689,20 @@ fn import_k3s(app: AppHandle, session: State<Session>, procs: State<Procs>, fiel
     if session.completer.lock().unwrap().contexts.contains(&name) {
         return Err(format!("context {name} already exists; pick another name"));
     }
-    let argv = form.fetch()?;
+    let fetch = form.fetch()?;
     let file = context_file(&session, &name)?;
+    let machine = session.machine().ok_or("no home directory")?;
+    // The k3s.yaml is read from a copy `tee` writes, not from the terminal: on Windows the
+    // terminal is ConPTY, which redraws output at the window width, so the long certificate and
+    // key lines came back broken. The copy is private (umask 077) and deleted right after.
+    let copy = machine.home.join(".kube").join(format!(".kubewatcher-k3s-{name}.tmp"));
+    let copy_target = runner::target_path(&copy);
+    let argv = helpers::shell(&format!(
+        "mkdir -p {dir} && umask 077 && {ssh} | tee {copy}",
+        dir = helpers::shell_join(&[runner::target_path(&machine.home.join(".kube"))]),
+        ssh = helpers::shell_join(&fetch),
+        copy = helpers::shell_join(std::slice::from_ref(&copy_target)),
+    ));
     let journal = session.journal.lock().unwrap().record(&argv, &format!("Contexts ▸ import {name} from k3s"), RunMode::Interactive, false);
     let app2 = app.clone();
     procs.terminal(
@@ -701,7 +713,14 @@ fn import_k3s(app: AppHandle, session: State<Session>, procs: State<Procs>, fiel
         Some("apiVersion:".into()),
         Box::new(move |outcome| {
             let session = app2.state::<Session>();
-            let done = outcome.and_then(|text| {
+            let text = fs::read_to_string(&copy).map_err(|e| format!("can't read the copy of k3s.yaml {copy_target}: {e}"));
+            let _ = fs::remove_file(&copy);
+            diag::write(&format!(
+                "info  [k3s import] terminal ended: {}; copy {copy_target}: {}",
+                outcome.as_ref().err().map_or("ok", |e| e.as_str()),
+                text.as_ref().map_or_else(|e| e.clone(), |t| format!("{} bytes, {} line(s) (contents not logged), deleted", t.len(), t.lines().count()))
+            ));
+            let done = outcome.and(text).and_then(|text| {
                 session.journal.lock().unwrap().finish(journal, true, "k3s.yaml read (contents not logged)");
                 if let Some(machine) = session.machine() {
                     let _ = fs::create_dir_all(machine.config_d());
