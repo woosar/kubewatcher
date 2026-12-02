@@ -14,6 +14,9 @@ cargo install kubewatcher
 kubewatcher
 ```
 
+There is also a desktop app with the same features in [`desktop/`](desktop/README.md);
+on Windows it runs everything inside WSL.
+
 ## What you get
 
 - **The one tool you need.** On first start kubewatcher checks for kubectl, kubectx/kubens, fzf,
@@ -43,8 +46,11 @@ kubewatcher
   (`klf web` → `kubectl logs -f web`).
 - **A searchable cheatsheet (tab 7)** with about 120 commands for kubectl, helm and flux, each
   explained in one line. Enter loads one into the prompt with your current namespace filled in.
-- **Live logs, `watch`, port-forwards and rollout status** in a scrollable viewer.
-- **Themes** (`T`): default, Violet and Osaka Jade. Add your own in `~/.config/kubewatcher/themes/`.
+- **Live logs, `watch`, port-forwards and rollout status** in a scrollable viewer. Logs show their
+  times in local time; `t` keeps a time window (`15m`, `14:05`, `14:05-14:30`).
+- **Themes** (`T`): default, Violet, Osaka Jade, Catppuccin, Tokyo Night, Kanagawa, Rosé Pine, the
+  Nightfox family, One Dark, Gruvbox Material, GitHub, Everforest, Cyberdream and Tokyo Dark. Add your
+  own in `~/.config/kubewatcher/themes/`.
 
 ## Flux
 
@@ -112,6 +118,15 @@ Press `?` in the app for the full list. To get started:
 | `~/.zshrc` / `~/.bashrc` | the `# >>> kubewatcher >>>` block (unless devsetup's block is there) |
 
 `$XDG_STATE_HOME` and `$XDG_CONFIG_HOME` are respected.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `crates/kubewatcher-core` | everything that isn't a screen: commands, parsing, journal, tooling, themes, the WSL runner |
+| `src/` | the terminal UI |
+| `desktop/` | the desktop app (Tauri) |
+| `tools/themes/` | theme palettes and their generator |
 
 ## License
 

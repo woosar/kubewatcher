@@ -1,0 +1,241 @@
+/* Violet — a near-black page with a soft blue-violet haze, translucent glass
+   cards, violet gradient buttons with an inner highlight, fully round pills
+   and a filled active nav item. Light mode keeps the structure on a
+   lavender-white page.
+
+   The default theme: it also applies while <html> has no data-theme yet.
+   Only raw values live here; theme.css maps them to Tailwind utilities.
+   The dark block adds .dark. */
+
+/* ---------------------------------------------------------------- light -- */
+:root:is(:not([data-theme]), [data-theme="violet"]) {
+  /* shadcn base */
+  --background: oklch(0.985 0.006 284);
+  --foreground: oklch(0.21 0.03 280);
+  --card: oklch(1 0 0 / 80%);
+  --card-foreground: oklch(0.21 0.03 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 280);
+  --primary: oklch(0.53 0.22 276);
+  --primary-foreground: oklch(0.99 0 0);
+  /* Secondary is the brand tint: the "selected" look of toggles. */
+  --secondary: oklch(0.52 0.21 276 / 10%);
+  --secondary-foreground: oklch(0.47 0.21 276);
+  --muted: oklch(0.955 0.012 284);
+  --muted-foreground: oklch(0.5 0.03 280);
+  --accent: oklch(0.95 0.02 280);
+  --accent-foreground: oklch(0.3 0.08 276);
+  --destructive: oklch(0.56 0.22 25);
+  --border: oklch(0.3 0.06 280 / 11%);
+  --input: oklch(0.3 0.06 280 / 14%);
+  --ring: oklch(0.6 0.18 276);
+  --chart-1: oklch(0.62 0.2 276);
+  --chart-2: oklch(0.55 0.17 252);
+  --chart-3: oklch(0.7 0.14 320);
+  --chart-4: oklch(0.65 0.12 200);
+  --chart-5: oklch(0.75 0.13 80);
+  --radius: 0.625rem;
+  /* the pills: header groups, switches, tags. Fully round here. */
+  --pill-radius: 9999px;
+  /* active nav item: a filled tint, no indicator line */
+  --nav-active: var(--secondary);
+  --nav-active-foreground: var(--secondary-foreground);
+  --nav-indicator: transparent;
+  --nav-indicator-glow: transparent;
+  --sidebar: oklch(0.975 0.008 284);
+  --sidebar-foreground: oklch(0.21 0.03 280);
+  --sidebar-primary: oklch(0.53 0.22 276);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.02 280);
+  --sidebar-accent-foreground: oklch(0.3 0.08 276);
+  --sidebar-border: oklch(0.3 0.06 280 / 11%);
+  --sidebar-ring: oklch(0.6 0.18 276);
+
+  /* page */
+  --page-glow: oklch(0.82 0.11 284 / 35%);
+  --page-glow-secondary: oklch(0.86 0.08 264 / 22%);
+  --page-stars: transparent;
+
+  /* brand accent: active navigation, eyebrows, highlights */
+  --brand: oklch(0.52 0.21 276);
+  --brand-glow: oklch(0.6 0.2 276 / 45%);
+
+  /* good news: a success, a goal reached */
+  --positive: oklch(0.52 0.14 155);
+
+  /* video: the frame behind a picture, and controls laid over it */
+  --media-bg: oklch(0.12 0 0);
+  --media-overlay: oklch(0.12 0 0 / 60%);
+  --media-overlay-hover: oklch(0.12 0 0 / 80%);
+  --media-overlay-foreground: oklch(0.98 0 0);
+
+  /* depth: the inner top line of raised elements, and their shadow */
+  --highlight: oklch(1 0 0 / 90%);
+  --highlight-strong: oklch(1 0 0 / 35%);
+  --shadow-color: oklch(0.35 0.08 276 / 14%);
+
+  /* cards */
+  --card-from: oklch(1 0 0 / 92%);
+  --card-to: oklch(0.99 0.006 284 / 80%);
+  --card-border: oklch(0.3 0.06 280 / 10%);
+  --card-hover-border: oklch(0.52 0.21 276 / 35%);
+
+  /* primary button */
+  --button-from: oklch(0.58 0.2 276);
+  --button-to: oklch(0.49 0.21 274);
+  --button-hover-from: oklch(0.62 0.2 276);
+  --button-hover-to: oklch(0.53 0.21 274);
+  --button-border: oklch(0.45 0.2 274);
+  --button-glow: oklch(0.55 0.22 276 / 35%);
+
+  /* outline button */
+  --button-outline-bg: oklch(1 0 0 / 80%);
+  --button-outline-hover-bg: oklch(0.97 0.012 284);
+  --button-outline-border: oklch(0.3 0.06 280 / 14%);
+
+  /* form fields */
+  --input-bg: oklch(1 0 0 / 85%);
+  --input-shadow: oklch(0.3 0.06 280 / 6%);
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: oklch(0.3 0.06 280 / 18%);
+
+  /* toasts (sonner): one color set per kind of message */
+  --toast-success-bg: oklch(0.97 0.035 155 / 92%);
+  --toast-success-border: oklch(0.72 0.13 155 / 55%);
+  --toast-success-text: oklch(0.4 0.12 155);
+  --toast-info-bg: oklch(0.97 0.025 255 / 92%);
+  --toast-info-border: oklch(0.7 0.11 255 / 55%);
+  --toast-info-text: oklch(0.42 0.14 258);
+  --toast-warning-bg: oklch(0.98 0.045 90 / 92%);
+  --toast-warning-border: oklch(0.8 0.14 80 / 60%);
+  --toast-warning-text: oklch(0.45 0.11 65);
+  --toast-error-bg: oklch(0.97 0.025 22 / 92%);
+  --toast-error-border: oklch(0.7 0.16 22 / 55%);
+  --toast-error-text: oklch(0.48 0.19 25);
+  --toast-shadow: 0 18px 40px -16px oklch(0.35 0.08 276 / 28%);
+
+  /* navigation pill */
+  --nav-bg: oklch(1 0 0 / 70%);
+  --nav-border: oklch(0.3 0.06 280 / 10%);
+
+  /* glass bar behind the header once the page scrolls under it */
+  --header-bg: oklch(0.985 0.008 280 / 72%);
+  --header-border: oklch(0.3 0.06 280 / 10%);
+
+  /* brand mark */
+  --logo-from: oklch(0.62 0.21 276);
+  --logo-to: oklch(0.5 0.22 272);
+}
+
+/* ----------------------------------------------------------------- dark -- */
+:root:is(:not([data-theme]), [data-theme="violet"]).dark {
+  /* shadcn base */
+  --background: oklch(0.17 0.012 280);
+  --foreground: oklch(0.96 0.012 284);
+  --card: oklch(1 0 0 / 3%);
+  --card-foreground: oklch(0.96 0.012 284);
+  --popover: oklch(0.22 0.017 280);
+  --popover-foreground: oklch(0.96 0.012 284);
+  --primary: oklch(0.62 0.2 276);
+  --primary-foreground: oklch(0.98 0.01 284);
+  --secondary: oklch(0.74 0.15 276 / 12%);
+  --secondary-foreground: oklch(0.78 0.14 276);
+  --muted: oklch(1 0 0 / 6%);
+  --muted-foreground: oklch(0.72 0.02 280);
+  --accent: oklch(1 0 0 / 7%);
+  --accent-foreground: oklch(0.96 0.012 284);
+  --destructive: oklch(0.7 0.18 22);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(0.66 0.17 276);
+  --chart-1: oklch(0.7 0.17 276);
+  --chart-2: oklch(0.62 0.15 252);
+  --chart-3: oklch(0.75 0.13 320);
+  --chart-4: oklch(0.7 0.11 200);
+  --chart-5: oklch(0.8 0.12 80);
+  --sidebar: oklch(0.2 0.015 280);
+  --sidebar-foreground: oklch(0.96 0.012 284);
+  --sidebar-primary: oklch(0.62 0.2 276);
+  --sidebar-primary-foreground: oklch(0.98 0.01 284);
+  --sidebar-accent: oklch(1 0 0 / 7%);
+  --sidebar-accent-foreground: oklch(0.96 0.012 284);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.66 0.17 276);
+
+  /* page */
+  --page-glow: oklch(0.42 0.14 284 / 28%);
+  --page-glow-secondary: oklch(0.35 0.1 264 / 18%);
+  --page-stars: transparent;
+
+  /* brand accent */
+  --brand: oklch(0.74 0.15 276);
+  --brand-glow: oklch(0.65 0.2 276 / 55%);
+
+  /* good news */
+  --positive: oklch(0.78 0.14 155);
+
+  /* video: black in both modes, a picture needs no theme */
+  --media-bg: oklch(0.08 0 0);
+  --media-overlay: oklch(0.08 0 0 / 60%);
+  --media-overlay-hover: oklch(0.08 0 0 / 80%);
+  --media-overlay-foreground: oklch(0.98 0 0);
+
+  /* depth */
+  --highlight: oklch(1 0 0 / 8%);
+  --highlight-strong: oklch(1 0 0 / 22%);
+  --shadow-color: oklch(0 0 0 / 45%);
+
+  /* cards */
+  --card-from: oklch(1 0 0 / 5%);
+  --card-to: oklch(1 0 0 / 2%);
+  --card-border: oklch(1 0 0 / 9%);
+  --card-hover-border: oklch(0.74 0.15 276 / 35%);
+
+  /* primary button */
+  --button-from: oklch(0.45 0.13 276);
+  --button-to: oklch(0.36 0.11 274);
+  --button-hover-from: oklch(0.5 0.14 276);
+  --button-hover-to: oklch(0.4 0.12 274);
+  --button-border: oklch(0.6 0.13 276 / 55%);
+  --button-glow: oklch(0.55 0.2 276 / 45%);
+
+  /* outline button */
+  --button-outline-bg: oklch(1 0 0 / 5%);
+  --button-outline-hover-bg: oklch(1 0 0 / 9%);
+  --button-outline-border: oklch(1 0 0 / 10%);
+
+  /* form fields */
+  --input-bg: oklch(1 0 0 / 5%);
+  --input-shadow: oklch(0 0 0 / 25%);
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: oklch(0.08 0.02 280 / 55%);
+
+  /* toasts (sonner): one color set per kind of message */
+  --toast-success-bg: oklch(0.27 0.055 155 / 88%);
+  --toast-success-border: oklch(0.72 0.15 155 / 45%);
+  --toast-success-text: oklch(0.9 0.09 155);
+  --toast-info-bg: oklch(0.27 0.06 260 / 88%);
+  --toast-info-border: oklch(0.72 0.12 255 / 45%);
+  --toast-info-text: oklch(0.9 0.06 255);
+  --toast-warning-bg: oklch(0.3 0.06 75 / 88%);
+  --toast-warning-border: oklch(0.82 0.14 80 / 45%);
+  --toast-warning-text: oklch(0.93 0.1 88);
+  --toast-error-bg: oklch(0.28 0.075 22 / 88%);
+  --toast-error-border: oklch(0.7 0.18 22 / 50%);
+  --toast-error-text: oklch(0.92 0.06 22);
+  --toast-shadow: 0 18px 44px -14px oklch(0 0 0 / 65%);
+
+  /* navigation pill */
+  --nav-bg: oklch(0.2 0.015 280 / 70%);
+  --nav-border: oklch(1 0 0 / 9%);
+
+  /* glass bar behind the header once the page scrolls under it */
+  --header-bg: oklch(0.17 0.025 280 / 70%);
+  --header-border: oklch(1 0 0 / 8%);
+
+  /* brand mark */
+  --logo-from: oklch(0.68 0.2 276);
+  --logo-to: oklch(0.55 0.22 272);
+}

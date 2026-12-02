@@ -1,0 +1,41 @@
+/* kubewatcher's own bits on top of the template's theme: the window never scrolls as a
+   page (panes scroll on their own), commands are monospace, tables are dense. Sizes are
+   rem, so the layout scales with the window's zoom and the OS scaling (4K at 200 %). */
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.font-mono,
+code,
+kbd {
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.kw-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+}
+
+.kw-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background);
+}
+
+.kw-table tr[data-selected="true"] td {
+  background: color-mix(in oklab, var(--brand) 13%, transparent);
+}
+
+.kw-table tr[data-selected="true"] td:first-child {
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.kw-log-time {
+  color: var(--muted-foreground);
+}

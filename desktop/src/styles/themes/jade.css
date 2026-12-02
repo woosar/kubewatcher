@@ -1,0 +1,240 @@
+/* Jade — a deep green-black page with a jade glow, cream text, jade
+   accents, soft rose for bad news and cut corners instead of round ones.
+   The light mode is the same jade on a cream page.
+
+   Active when <html data-theme="jade">. Only raw values live here; theme.css maps them to Tailwind utilities. */
+
+/* ---------------------------------------------------------------- light -- */
+:root[data-theme="jade"] {
+  /* shadcn base */
+  --background: #f3f2de;
+  --foreground: #1b2a23;
+  --card: rgb(255 255 248 / 65%);
+  --card-foreground: #1b2a23;
+  --popover: #fbfaec;
+  --popover-foreground: #1b2a23;
+  --primary: #3e7a5e;
+  --primary-foreground: #f6f5dd;
+  /* Secondary is the brand tint: the "selected" look of toggles. */
+  --secondary: rgb(80 148 117 / 16%);
+  --secondary-foreground: #2f6a50;
+  --muted: rgb(35 55 43 / 7%);
+  --muted-foreground: #5a6b5f;
+  --accent: rgb(80 148 117 / 12%);
+  --accent-foreground: #1b2a23;
+  --destructive: #b5524c;
+  --border: rgb(35 55 43 / 16%);
+  --input: rgb(35 55 43 / 20%);
+  --ring: #509475;
+  --chart-1: #3e7a5e;
+  --chart-2: #1a9c86;
+  --chart-3: #b8961c;
+  --chart-4: #b24f80;
+  --chart-5: #8a5f3a;
+  /* Cut corners: cards come out at about 8px, pills at about 7px. */
+  --radius: 0.35rem;
+  --pill-radius: 0.4rem;
+  /* active nav item: jade text with a glowing line underneath */
+  --nav-active: transparent;
+  --nav-active-foreground: var(--brand);
+  --nav-indicator: var(--brand);
+  --nav-indicator-glow: var(--brand-glow);
+  --sidebar: #eeedd6;
+  --sidebar-foreground: #1b2a23;
+  --sidebar-primary: #3e7a5e;
+  --sidebar-primary-foreground: #f6f5dd;
+  --sidebar-accent: rgb(80 148 117 / 12%);
+  --sidebar-accent-foreground: #1b2a23;
+  --sidebar-border: rgb(35 55 43 / 16%);
+  --sidebar-ring: #509475;
+
+  /* page */
+  --page-glow: rgb(80 148 117 / 20%);
+  --page-glow-secondary: rgb(45 213 183 / 10%);
+  --page-stars: rgb(35 55 43 / 14%);
+
+  /* brand accent: active navigation, eyebrows, highlights */
+  --brand: #3e7a5e;
+  --brand-glow: rgb(80 148 117 / 35%);
+
+  /* good news: a success, a goal reached */
+  --positive: #3d8a55;
+
+  /* video: the frame behind a picture, and controls laid over it */
+  --media-bg: oklch(0.12 0 0);
+  --media-overlay: oklch(0.12 0 0 / 60%);
+  --media-overlay-hover: oklch(0.12 0 0 / 80%);
+  --media-overlay-foreground: oklch(0.98 0 0);
+
+  /* depth: the inner top line of raised elements, and their shadow */
+  --highlight: rgb(255 255 255 / 80%);
+  --highlight-strong: rgb(255 255 255 / 35%);
+  --shadow-color: rgb(35 55 43 / 16%);
+
+  /* cards */
+  --card-from: rgb(255 255 248 / 85%);
+  --card-to: rgb(250 249 232 / 65%);
+  --card-border: rgb(35 55 43 / 12%);
+  --card-hover-border: rgb(62 122 94 / 40%);
+
+  /* primary button */
+  --button-from: #3f7c60;
+  --button-to: #336d52;
+  --button-hover-from: #468668;
+  --button-hover-to: #3a765a;
+  --button-border: #2f6a50;
+  --button-glow: rgb(62 122 94 / 30%);
+
+  /* outline button */
+  --button-outline-bg: rgb(255 255 248 / 80%);
+  --button-outline-hover-bg: #ecebd3;
+  --button-outline-border: rgb(35 55 43 / 16%);
+
+  /* form fields */
+  --input-bg: rgb(255 255 248 / 85%);
+  --input-shadow: rgb(35 55 43 / 6%);
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: rgb(27 42 35 / 20%);
+
+  /* toasts (sonner): one color set per kind of message */
+  --toast-success-bg: rgb(232 241 222 / 94%);
+  --toast-success-border: rgb(99 176 122 / 55%);
+  --toast-success-text: #2f6a50;
+  --toast-info-bg: rgb(226 240 236 / 94%);
+  --toast-info-border: rgb(117 187 179 / 60%);
+  --toast-info-text: #22625a;
+  --toast-warning-bg: rgb(247 239 204 / 94%);
+  --toast-warning-border: rgb(229 199 54 / 60%);
+  --toast-warning-text: #7a6312;
+  --toast-error-bg: rgb(246 228 224 / 94%);
+  --toast-error-border: rgb(219 159 156 / 70%);
+  --toast-error-text: #9c443f;
+  --toast-shadow: 0 18px 40px -16px rgb(35 55 43 / 28%);
+
+  /* navigation pill */
+  --nav-bg: rgb(255 255 248 / 70%);
+  --nav-border: rgb(35 55 43 / 12%);
+
+  /* glass bar behind the header once the page scrolls under it */
+  --header-bg: rgb(243 242 222 / 75%);
+  --header-border: rgb(35 55 43 / 12%);
+
+  /* brand mark */
+  --logo-from: #509475;
+  --logo-to: #3e7a5e;
+}
+
+/* ----------------------------------------------------------------- dark -- */
+:root[data-theme="jade"].dark {
+  /* shadcn base: #111c18 page, #c1c497 text, #509475 jade */
+  --background: #111c18;
+  --foreground: #c1c497;
+  --card: rgb(35 55 43 / 30%);
+  --card-foreground: #c1c497;
+  --popover: #15221d;
+  --popover-foreground: #c1c497;
+  --primary: #509475;
+  --primary-foreground: #111c18;
+  --secondary: #32473b;
+  --secondary-foreground: #acd4cf;
+  --muted: rgb(35 55 43 / 60%);
+  /* Lighter than the palette's dim grey, so small text stays readable. */
+  --muted-foreground: #8e9677;
+  --accent: rgb(35 55 43 / 70%);
+  --accent-foreground: #c1c497;
+  /* A soft rose rather than a loud red. */
+  --destructive: #db9f9c;
+  --border: #23372b;
+  --input: #2a4134;
+  --ring: #509475;
+  --chart-1: #509475;
+  --chart-2: #2dd5b7;
+  --chart-3: #e5c736;
+  --chart-4: #d2689c;
+  --chart-5: #a2734b;
+  --sidebar: #15221d;
+  --sidebar-foreground: #c1c497;
+  --sidebar-primary: #509475;
+  --sidebar-primary-foreground: #111c18;
+  --sidebar-accent: rgb(35 55 43 / 70%);
+  --sidebar-accent-foreground: #c1c497;
+  --sidebar-border: #23372b;
+  --sidebar-ring: #509475;
+
+  /* page */
+  --page-glow: rgb(80 148 117 / 30%);
+  --page-glow-secondary: rgb(45 213 183 / 8%);
+  --page-stars: rgb(193 196 151 / 40%);
+
+  /* brand accent */
+  --brand: #509475;
+  --brand-glow: rgb(45 213 183 / 45%);
+
+  /* good news */
+  --positive: #63b07a;
+
+  /* video: black in both modes, a picture needs no theme */
+  --media-bg: oklch(0.08 0 0);
+  --media-overlay: oklch(0.08 0 0 / 60%);
+  --media-overlay-hover: oklch(0.08 0 0 / 80%);
+  --media-overlay-foreground: oklch(0.98 0 0);
+
+  /* depth */
+  --highlight: rgb(246 245 221 / 5%);
+  --highlight-strong: rgb(246 245 221 / 18%);
+  --shadow-color: rgb(0 0 0 / 50%);
+
+  /* cards */
+  --card-from: rgb(35 55 43 / 40%);
+  --card-to: rgb(35 55 43 / 20%);
+  --card-border: #23372b;
+  --card-hover-border: rgb(80 148 117 / 55%);
+
+  /* primary button: light enough for the dark page text on it */
+  --button-from: #5aa382;
+  --button-to: #4a8c6e;
+  --button-hover-from: #63ad8b;
+  --button-hover-to: #529677;
+  --button-border: rgb(99 176 122 / 50%);
+  --button-glow: rgb(80 148 117 / 35%);
+
+  /* outline button */
+  --button-outline-bg: rgb(35 55 43 / 35%);
+  --button-outline-hover-bg: rgb(35 55 43 / 60%);
+  --button-outline-border: #2a4134;
+
+  /* form fields */
+  --input-bg: rgb(35 55 43 / 30%);
+  --input-shadow: rgb(0 0 0 / 30%);
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: rgb(8 14 12 / 60%);
+
+  /* toasts (sonner): one color set per kind of message */
+  --toast-success-bg: rgb(30 50 38 / 92%);
+  --toast-success-border: rgb(99 176 122 / 45%);
+  --toast-success-text: #9eebb3;
+  --toast-info-bg: rgb(26 46 44 / 92%);
+  --toast-info-border: rgb(140 211 203 / 45%);
+  --toast-info-text: #acd4cf;
+  --toast-warning-bg: rgb(52 46 18 / 92%);
+  --toast-warning-border: rgb(229 199 54 / 45%);
+  --toast-warning-text: #e5c736;
+  --toast-error-bg: rgb(56 30 29 / 92%);
+  --toast-error-border: rgb(219 159 156 / 50%);
+  --toast-error-text: #db9f9c;
+  --toast-shadow: 0 18px 44px -14px rgb(0 0 0 / 65%);
+
+  /* navigation pill */
+  --nav-bg: rgb(21 34 29 / 75%);
+  --nav-border: #23372b;
+
+  /* glass bar behind the header once the page scrolls under it */
+  --header-bg: rgb(17 28 24 / 72%);
+  --header-border: #23372b;
+
+  /* brand mark */
+  --logo-from: #63b07a;
+  --logo-to: #509475;
+}

@@ -1,0 +1,388 @@
+/* Retro — a late-90s desktop: silver windows, navy selections, square
+   corners and bevelled edges, a system sans for type. Dark mode is a high
+   contrast scheme: white frames and bright accents on black.
+
+   Colors live in the token blocks like every theme. Bevels cannot be a single
+   token (each edge has its own color), so the skin block at the end restyles
+   the shadcn components (by their data-slot) and the token classes directly,
+   for this theme only. Those rules sit outside Tailwind's layers, so they win
+   over the utilities without !important. */
+
+/* ---------------------------------------------------------------- light -- */
+:root[data-theme="retro"] {
+  --theme-font-sans: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --theme-font-heading: Tahoma, Verdana, "Segoe UI", sans-serif;
+
+  /* shadcn base */
+  --background: #c0c0c0;
+  --foreground: #000000;
+  --card: #c0c0c0;
+  --card-foreground: #000000;
+  --popover: #c0c0c0;
+  --popover-foreground: #000000;
+  --primary: #000080;
+  --primary-foreground: #ffffff;
+  /* Secondary is the "selected" look of toggles: the navy highlight. */
+  --secondary: #000080;
+  --secondary-foreground: #ffffff;
+  --muted: #a8a8a8;
+  --muted-foreground: #404040;
+  --accent: #000080;
+  --accent-foreground: #ffffff;
+  --destructive: #a00000;
+  --border: #808080;
+  --input: #808080;
+  --ring: #000000;
+  --chart-1: #000080;
+  --chart-2: #008080;
+  --chart-3: #800080;
+  --chart-4: #808000;
+  --chart-5: #800000;
+  /* Not a single round corner. */
+  --radius: 0rem;
+  --pill-radius: 0rem;
+  /* the current page in the navigation: a navy selection, no glowing bar */
+  --nav-active: var(--secondary);
+  --nav-active-foreground: var(--secondary-foreground);
+  --nav-indicator: transparent;
+  --nav-indicator-glow: transparent;
+  --sidebar: #c0c0c0;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000080;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #000080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #808080;
+  --sidebar-ring: #000000;
+
+  /* page: no glow, no stars — a flat window */
+  --page-glow: transparent;
+  --page-glow-secondary: transparent;
+  --page-stars: transparent;
+
+  /* brand accent: active navigation, eyebrows, highlights */
+  --brand: #000080;
+  --brand-glow: transparent;
+
+  /* good news */
+  --positive: #006000;
+
+  /* video */
+  --media-bg: #000000;
+  --media-overlay: rgb(0 0 0 / 60%);
+  --media-overlay-hover: rgb(0 0 0 / 80%);
+  --media-overlay-foreground: #ffffff;
+
+  /* depth: the bevels below do this job, so no soft light or shadow */
+  --highlight: transparent;
+  --highlight-strong: transparent;
+  --shadow-color: transparent;
+
+  /* cards */
+  --card-from: #c0c0c0;
+  --card-to: #c0c0c0;
+  --card-border: #808080;
+  --card-hover-border: #808080;
+
+  /* primary button: a plain grey push button (text color in the skin) */
+  --button-from: #c0c0c0;
+  --button-to: #c0c0c0;
+  --button-hover-from: #c8c8c8;
+  --button-hover-to: #c8c8c8;
+  --button-border: #808080;
+  --button-glow: transparent;
+
+  /* outline button */
+  --button-outline-bg: #c0c0c0;
+  --button-outline-hover-bg: #c8c8c8;
+  --button-outline-border: #808080;
+
+  /* form fields: white wells */
+  --input-bg: #ffffff;
+  --input-shadow: transparent;
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: rgb(0 0 0 / 25%);
+
+  /* toasts: message boxes */
+  --toast-success-bg: #c0c0c0;
+  --toast-success-border: #808080;
+  --toast-success-text: #006000;
+  --toast-info-bg: #c0c0c0;
+  --toast-info-border: #808080;
+  --toast-info-text: #000080;
+  --toast-warning-bg: #c0c0c0;
+  --toast-warning-border: #808080;
+  --toast-warning-text: #605000;
+  --toast-error-bg: #c0c0c0;
+  --toast-error-border: #808080;
+  --toast-error-text: #a00000;
+  --toast-shadow: 2px 2px 0 #000000;
+
+  /* navigation pill: a toolbar */
+  --nav-bg: #c0c0c0;
+  --nav-border: #808080;
+
+  /* the header once the page scrolls under it */
+  --header-bg: #c0c0c0;
+  --header-border: #808080;
+
+  /* brand mark: the title-bar gradient */
+  --logo-from: #000080;
+  --logo-to: #1084d0;
+}
+
+/* ----------------------------------------------------------------- dark -- */
+:root[data-theme="retro"].dark {
+  /* shadcn base — high contrast on black */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #800080;
+  --primary-foreground: #ffffff;
+  --secondary: #800080;
+  --secondary-foreground: #ffffff;
+  --muted: #202020;
+  --muted-foreground: #c0c0c0;
+  --accent: #800080;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8080;
+  --border: #c0c0c0;
+  --input: #c0c0c0;
+  --ring: #ffff00;
+  --chart-1: #00ffff;
+  --chart-2: #ffff00;
+  --chart-3: #ff00ff;
+  --chart-4: #00ff00;
+  --chart-5: #ff8080;
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #800080;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #800080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #c0c0c0;
+  --sidebar-ring: #ffff00;
+
+  /* page */
+  --page-glow: transparent;
+  --page-glow-secondary: transparent;
+  --page-stars: transparent;
+
+  /* brand accent */
+  --brand: #00ffff;
+  --brand-glow: transparent;
+
+  /* good news */
+  --positive: #00ff00;
+
+  /* video */
+  --media-bg: #000000;
+  --media-overlay: rgb(0 0 0 / 60%);
+  --media-overlay-hover: rgb(0 0 0 / 80%);
+  --media-overlay-foreground: #ffffff;
+
+  /* depth */
+  --highlight: transparent;
+  --highlight-strong: transparent;
+  --shadow-color: transparent;
+
+  /* cards */
+  --card-from: #000000;
+  --card-to: #000000;
+  --card-border: #ffffff;
+  --card-hover-border: #ffffff;
+
+  /* primary button */
+  --button-from: #000000;
+  --button-to: #000000;
+  --button-hover-from: #202020;
+  --button-hover-to: #202020;
+  --button-border: #ffffff;
+  --button-glow: transparent;
+
+  /* outline button */
+  --button-outline-bg: #000000;
+  --button-outline-hover-bg: #202020;
+  --button-outline-border: #ffffff;
+
+  /* form fields */
+  --input-bg: #000000;
+  --input-shadow: transparent;
+
+  /* dimmed backdrop behind sheets and dialogs */
+  --overlay: rgb(0 0 0 / 60%);
+
+  /* toasts */
+  --toast-success-bg: #000000;
+  --toast-success-border: #00ff00;
+  --toast-success-text: #00ff00;
+  --toast-info-bg: #000000;
+  --toast-info-border: #00ffff;
+  --toast-info-text: #00ffff;
+  --toast-warning-bg: #000000;
+  --toast-warning-border: #ffff00;
+  --toast-warning-text: #ffff00;
+  --toast-error-bg: #000000;
+  --toast-error-border: #ff8080;
+  --toast-error-text: #ff8080;
+  --toast-shadow: none;
+
+  /* navigation pill */
+  --nav-bg: #000000;
+  --nav-border: #ffffff;
+
+  /* the header once the page scrolls under it */
+  --header-bg: #000000;
+  --header-border: #ffffff;
+
+  /* brand mark */
+  --logo-from: #00ffff;
+  --logo-to: #ff00ff;
+}
+
+/* ----------------------------------------------------------------- skin -- */
+
+/* The system sans everywhere, headings included, whatever font the shadcn
+   style chose. */
+:root[data-theme="retro"] {
+  font-family: var(--theme-font-sans);
+}
+
+:root[data-theme="retro"] :is(.font-heading, .font-sans) {
+  font-family: var(--theme-font-heading);
+}
+
+/* Raised: windows, toolbars, buttons, menus. White and black outer edge,
+   light grey and dark grey inner edge — the classic 3D frame. */
+:root[data-theme="retro"]
+  :is(
+    [data-slot="card"],
+    [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"]),
+    [data-slot="popover-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="tabs-list"],
+    [data-slot="alert"],
+    [data-slot="switch-thumb"],
+    .border-card-border,
+    .border-nav-border,
+    .border-header-border
+  ) {
+  border: 2px solid;
+  border-color: #ffffff #0a0a0a #0a0a0a #ffffff;
+  box-shadow:
+    inset 1px 1px #dfdfdf,
+    inset -1px -1px #808080;
+  backdrop-filter: none;
+}
+
+/* Pressed: a push button held down, the active tab, a toggled tool button. */
+:root[data-theme="retro"]
+  :is(
+    [data-slot="button"]:active,
+    [data-slot="tabs-trigger"][data-state="active"],
+    [data-slot="toggle"][data-state="on"],
+    [data-slot="toggle-group-item"][data-state="on"]
+  ) {
+  border-color: #0a0a0a #ffffff #ffffff #0a0a0a;
+  box-shadow:
+    inset 1px 1px #808080,
+    inset -1px -1px #dfdfdf;
+}
+
+/* Sunken: text fields, drop-downs, check boxes and gauges sit in a well. */
+:root[data-theme="retro"]
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="checkbox"],
+    [data-slot="switch"],
+    [data-slot="progress"]
+  ) {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow:
+    inset 1px 1px #0a0a0a,
+    inset -1px -1px #dfdfdf;
+}
+
+/* Push buttons are grey with black text, not white on a gradient. */
+:root[data-theme="retro"] [data-slot="button"][data-variant="default"] {
+  color: #000000;
+}
+
+/* Progress bars are square, tall enough for their well, and fill in blocks. */
+:root[data-theme="retro"] [data-slot="progress"] {
+  height: 1.25rem;
+  border-radius: 0;
+}
+
+/* The button gradient is grey here, which would vanish into the track. */
+:root[data-theme="retro"] [data-slot="slider-range"] {
+  background: var(--primary);
+}
+
+:root[data-theme="retro"] [data-slot="progress-indicator"] {
+  background: repeating-linear-gradient(
+    90deg,
+    #000080 0 0.6rem,
+    transparent 0.6rem 0.75rem
+  );
+}
+
+/* High contrast keeps the frames but drops the grey shading. */
+:root[data-theme="retro"].dark
+  :is(
+    [data-slot="card"],
+    [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"]),
+    [data-slot="popover-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="tabs-list"],
+    [data-slot="alert"],
+    [data-slot="switch-thumb"],
+    .border-card-border,
+    .border-nav-border,
+    .border-header-border
+  ) {
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="retro"].dark
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="checkbox"],
+    [data-slot="switch"],
+    [data-slot="progress"]
+  ) {
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: none;
+}
+
+:root[data-theme="retro"].dark [data-slot="button"][data-variant="default"] {
+  color: #ffffff;
+}
+
+:root[data-theme="retro"].dark [data-slot="progress-indicator"] {
+  background: repeating-linear-gradient(
+    90deg,
+    #00ffff 0 0.6rem,
+    transparent 0.6rem 0.75rem
+  );
+}

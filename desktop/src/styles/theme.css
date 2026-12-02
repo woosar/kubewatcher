@@ -1,0 +1,90 @@
+/* The token layer shared by every theme: it exposes the app-level names to
+   Tailwind as colors and radii, and paints the page (glow, and a star field
+   where the theme gives the stars a color). Our own components use the
+   utilities generated here (`bg-nav-bg`, `text-brand`, `shadow-nav`,
+   `rounded-pill`, …); the shadcn components in components/ui are left as the
+   CLI wrote them and are dressed by skin.css instead.
+
+   The values behind the names live in one file per theme under ./themes/,
+   picked by <html data-theme="…"> and switched to dark by <html class="dark">.
+   A new theme is a new file there, an import in index.css and an entry in
+   lib/themes.ts. (The shadcn names — background, primary, border, … — are
+   mapped in index.css, the way shadcn generates them.) */
+
+/* ------------------------------------------------- tokens → utilities -- */
+@theme inline {
+  /* Pills — header groups, switches, tags: round in Violet, cut in Jade. */
+  --radius-pill: var(--pill-radius);
+
+  --color-brand: var(--brand);
+  --color-brand-glow: var(--brand-glow);
+  --color-positive: var(--positive);
+  /* Status colors the generated palettes set; the template's own fall back to these. */
+  --color-warning: var(--warning, oklch(0.8 0.14 80));
+  --color-info: var(--info, oklch(0.68 0.13 245));
+  --color-selection: var(--selection, var(--secondary));
+
+  --color-card-from: var(--card-from);
+  --color-card-to: var(--card-to);
+  --color-card-border: var(--card-border);
+  --color-card-hover-border: var(--card-hover-border);
+
+  --color-button-from: var(--button-from);
+  --color-button-to: var(--button-to);
+  --color-button-border: var(--button-border);
+  --color-button-outline-bg: var(--button-outline-bg);
+  --color-button-outline-border: var(--button-outline-border);
+
+  --color-input-bg: var(--input-bg);
+
+  --color-overlay: var(--overlay);
+
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-border: var(--nav-border);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
+
+  --color-header-bg: var(--header-bg);
+  --color-header-border: var(--header-border);
+
+  --color-logo-from: var(--logo-from);
+  --color-logo-to: var(--logo-to);
+
+  /* Shadows are part of the look too, so they are named here instead of
+     written as arbitrary values in components. */
+  --shadow-nav:
+    inset 0 1px 0 var(--highlight), 0 12px 32px -16px var(--shadow-color);
+  --shadow-header:
+    inset 0 1px 0 var(--highlight), 0 18px 40px -20px var(--shadow-color);
+  --drop-shadow-logo: 0 0 10px var(--brand-glow);
+}
+
+/* The page itself: a glow in the theme's color from the top, a fainter one
+   below, and a sparse star field (invisible when a theme sets --page-stars to
+   transparent). Fixed, so it stays put while the content scrolls. */
+@layer base {
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, var(--page-glow), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, var(--page-glow-secondary), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, var(--page-stars), transparent),
+      radial-gradient(1px 1px at 27% 64%, var(--page-stars), transparent),
+      radial-gradient(1.5px 1.5px at 43% 32%, var(--page-stars), transparent),
+      radial-gradient(1px 1px at 58% 82%, var(--page-stars), transparent),
+      radial-gradient(2px 2px at 71% 14%, var(--page-stars), transparent),
+      radial-gradient(1px 1px at 84% 47%, var(--page-stars), transparent),
+      radial-gradient(1.5px 1.5px at 93% 76%, var(--page-stars), transparent),
+      radial-gradient(1px 1px at 6% 88%, var(--page-stars), transparent);
+    background-size: 640px 640px;
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>desktop</title>
+    <script>
+      // Wear the stored theme before the first paint, so the page does not
+      // flash in the default one. Repeats the keys and the default from
+      // src/lib/themes.ts and src/components/theme-provider.tsx.
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var palette = localStorage.getItem("palette")
+          var theme = localStorage.getItem("theme")
+          if (palette === "violet" || palette === "jade" || palette === "retro") {
+            root.dataset.theme = palette
+          }
+          var dark =
+            theme === "dark" ||
+            (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          root.classList.add(dark ? "dark" : "light")
+        } catch (error) {
+          // Storage unavailable: the defaults apply.
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
