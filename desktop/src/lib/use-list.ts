@@ -21,14 +21,20 @@ export function useList<T extends { table: Table }>(
   const live = useStore((s) => s.live)
   const env = useStore((s) => s.env)
   const request = useRef(0)
+  /** The request still running, 0 when none. */
+  const busy = useRef(0)
   // Not before `start` connected (on Windows: to WSL), and again after a distro switch.
   const ready = env !== null && env.problem === null
 
   const key = JSON.stringify([...deps, ready, env?.distro])
   const reload = useCallback(
-    async (auto = false) => {
+    async (auto = false, force = !auto) => {
       if (!ready) return
+      // A live refresh never cuts off a read still running: through WSL a read can take
+      // longer than LIVE_MS, and each refresh would drop the previous answer, so none landed.
+      if (!force && busy.current !== 0) return
       const id = ++request.current
+      busy.current = id
       if (!auto) setLoading(true)
       try {
         const result = await load(auto)
@@ -39,6 +45,7 @@ export function useList<T extends { table: Table }>(
       } catch (e) {
         if (id === request.current) setError(String(e))
       } finally {
+        if (busy.current === id) busy.current = 0
         if (id === request.current) setLoading(false)
       }
     },
@@ -51,7 +58,7 @@ export function useList<T extends { table: Table }>(
   }, [reload])
 
   useEffect(() => {
-    if (changed > 0) queueMicrotask(() => void reload(true))
+    if (changed > 0) queueMicrotask(() => void reload(true, true))
   }, [changed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
